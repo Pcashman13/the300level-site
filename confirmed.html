@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · The 300 Level</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main { text-align: center; padding-top: 18vh; }
+  .check { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 22px;
+           background: linear-gradient(#197A3F, #0F5C2E); display: grid; place-items: center;
+           box-shadow: 0 6px 22px rgba(25,122,63,.55); color: #fff; font-size: 38px; font-weight: 800; }
+  .err { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="ok">
+    <div class="check">✓</div>
+    <div class="brand">The 300 Level</div>
+    <h1>Your email is confirmed.</h1>
+    <p>Head back to The 300 Level app and log in with your email and password.</p>
+    <p class="meta">You can close this page.</p>
+  </div>
+  <div id="err" class="err">
+    <div class="brand">The 300 Level</div>
+    <h1>That link didn't work.</h1>
+    <p id="why">It may have expired or already been used.</p>
+    <p>Try logging in to the app. If your email still isn't confirmed, sign up again to get a new link, or write to <a href="mailto:support@the300level.app">support@the300level.app</a>.</p>
+  </div>
+</main>
+<script>
+  // Supabase adds the result to the link after "#". Show the error version if it failed.
+  try {
+    var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    var q = new URLSearchParams(location.search || '');
+    var e = h.get('error_description') || q.get('error_description');
+    if (h.get('error') || q.get('error')) {
+      document.getElementById('ok').style.display = 'none';
+      document.getElementById('err').style.display = 'block';
+      if (e) document.getElementById('why').textContent = e.replace(/\+/g, ' ') + '.';
+    }
+    // The link carries sign-in details after "#"; clear them from the address bar.
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  } catch (_) {}
+</script>
+</body>
+</html>
